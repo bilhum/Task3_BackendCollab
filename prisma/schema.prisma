@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SerialLog {
+  id        Int      @id @default(autoincrement())
+  deviceId  String?
+  payload   Json
+  createdAt DateTime @default(now())
+}
+
+model MqttDevice1Log {   // ESP32
+  id        Int      @id @default(autoincrement())
+  topic     String
+  payload   Json
+  createdAt DateTime @default(now())
+}
+
+model MqttDevice2Log {   // Raspberry Pi
+  id        Int      @id @default(autoincrement())
+  topic     String
+  payload   Json
+  createdAt DateTime @default(now())
+}
